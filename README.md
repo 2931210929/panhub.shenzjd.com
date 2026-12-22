@@ -4,6 +4,8 @@
 
 **在线体验**：<https://panhub.shenzjd.com>
 
+**GitHub 仓库**：<https://github.com/wu529778790/panhub.shenzjd.com>
+
 **PanHub 是搜索工具，不是资源站**：不存储、不上传、不分发任何文件，
 展示的链接全部来自网上公开索引，点开即跳转到对应网盘的官方页面。
 

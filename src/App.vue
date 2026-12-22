@@ -55,6 +55,13 @@
         <span class="footer-sep" aria-hidden="true">·</span>
         <a href="#/privacy" class="footer-link">隐私政策</a>
         <span class="footer-sep" aria-hidden="true">·</span>
+        <!-- 开源仓库入口：指向本工程实际的开源地址 -->
+        <a
+          href="https://github.com/wu529778790/panhub.shenzjd.com"
+          class="footer-link"
+          target="_blank"
+          rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
         <span class="footer-copy">© {{ year }} PanHub</span>
       </nav>
       <p class="site-footer__note">

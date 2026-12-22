@@ -11,7 +11,7 @@
  * hash 路由对搜索引擎不可见（#/about 不算独立 URL），所以 canonical 恒为站点
  * 根地址——这与「搜索页由客户端渲染」是同一个取舍：SEO 由官方站承担。
  */
-const REPO_URL = "https://github.com/wu529778790/panhub";
+const REPO_URL = "https://github.com/wu529778790/panhub.shenzjd.com";
 
 function upsertScript(id: string, json: Record<string, unknown>): void {
   let el = document.getElementById(id) as HTMLScriptElement | null;

@@ -80,10 +80,10 @@
         <p>
           官方仓库只有一个：
           <a
-            href="https://github.com/wu529778790/panhub"
+            href="https://github.com/wu529778790/panhub.shenzjd.com"
             target="_blank"
             rel="noopener noreferrer"
-          >github.com/wu529778790/panhub</a>。
+          >github.com/wu529778790/panhub.shenzjd.com</a>。
         </p>
       </section>
 
