@@ -79,6 +79,7 @@ docker run -d --name panhub -p 8080:80 wu529778790/panhub.shenzjd.com:latest
 
 - 请用浏览器访问，不要用脚本或服务端代理转发请求
 - 请勿在仓库中提交密钥或私有配置
+- 页面默认加载右侧公众号浮窗与左侧浮动广告（`floating-qr` / `floating-ad` 外部组件）；不需要时在 `index.html` 的 `<html>` 上加 `data-fq-auto="false"` / `data-fa-auto="false"` 即可关闭
 
 ## 免责声明
 
