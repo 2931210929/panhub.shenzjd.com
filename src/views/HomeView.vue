@@ -136,7 +136,7 @@
     </section>
 
     <!-- 空状态 -->
-    <section v-else-if="searched && !loading && !deepLoading && !paused" class="empty-state">
+    <section v-else-if="searched && !loading && !deepLoading && !paused && !error" class="empty-state">
       <div class="empty-card">
         <div class="empty-card__main">
           <div class="empty-icon" aria-hidden="true">

@@ -44,6 +44,26 @@ function parseSSEEventBlock(raw: string): ParsedSSEEvent | null {
   return { event, data };
 }
 
+/** 解析搜索接口非 2xx 响应体里的拒绝原因（createError.data: { code, message }） */
+async function readDenyInfo(resp: Response): Promise<{
+  code?: string;
+  message?: string;
+  statusMessage?: string;
+}> {
+  try {
+    const body = (await resp.json()) as any;
+    const data = body?.data ?? {};
+    return {
+      code: typeof data.code === "string" ? data.code : undefined,
+      message: typeof data.message === "string" ? data.message : undefined,
+      statusMessage:
+        typeof body?.statusMessage === "string" ? body.statusMessage : undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
 export function useSearch() {
   const state = ref({
     loading: false,
@@ -160,14 +180,25 @@ export function useSearch() {
         return;
       }
       if (resp.status === 429) {
-        // 对齐官方站 2026-11-05 匿名收紧：未登录访客 10 次/60s + 40 次/天
-        //（脚本嫌疑档再对折），登录用户仍是 30 次/60s。文案不区分登录态
-        //（前端拿不到可靠登录信号），统一给「太频繁/额度用完 → 登录后可继续」
-        state.value.error = "搜索太频繁或今日额度已用完，登录后可继续搜索";
+        // 对齐官方站 2026-12-21：明确告知已达上限，绝不显示空结果或含糊的
+        //「搜索失败」。后端在 data.message 里给出具体原因（频控/日配额等）
+        const info = await readDenyInfo(resp);
+        state.value.error = info.message || "你已经达到搜索上限，请稍后再试";
         return;
       }
       if (!resp.ok) {
-        state.value.error = `搜索服务暂时不可用（${resp.status}），请稍后重试`;
+        // 对齐官方站 2026-12-21：403 区分「被拉黑」（后端 data.message）/
+        // 匿名票据刷新 / 其它拒绝，直接告诉用户原因，不再统一报服务不可用
+        if (resp.status === 403) {
+          const info = await readDenyInfo(resp);
+          const fallback =
+            info.statusMessage === "anon ticket required"
+              ? "请刷新页面后重试"
+              : "你已经被拉黑，请关注公众号联系站长";
+          state.value.error = info.message || fallback;
+        } else {
+          state.value.error = "搜索失败，请稍后重试";
+        }
         return;
       }
       if (!resp.body) {
